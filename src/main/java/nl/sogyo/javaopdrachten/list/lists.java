@@ -5,12 +5,10 @@ public class lists{
         
         listObj list = new listObj()
 
-                
-        System.out.println(Arrays.toString(list));               // print unsorted array
-        
-        list = sort(list);                                       // sort array
-        System.out.println(Arrays.toString(list));               // print sorted array
- 
+
+        // Question 1
+        list.print(list.arr)
+        list.sort(list.arr)
     }
     
 class listObj(){                                                // list class
@@ -34,5 +32,8 @@ class listObj(){                                                // list class
         return arr
     }
 
+    void print(String[] list){
+        System.out.println(Arrays.toString(list));               // print str array from ints
+    }
 
 }
