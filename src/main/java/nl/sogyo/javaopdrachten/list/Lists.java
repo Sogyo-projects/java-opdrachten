@@ -7,15 +7,15 @@ public class Lists{
         int[] array = list.create();
 
         // Question 1
-        list.print(array);          // print unsorted array
-        list.sort(array);        // sort array
-        list.print(array);          // print unsorted array
+        list.print(array);                                      // print unsorted array
+        list.sort(array);                                       // sort array
+        list.print(array);                                      // print unsorted array
     }
 }
     
-class ListObj{                                                // list class
+class ListObj{                                                  // list class
     public int[] create(){
-        int[] arr = new int[10];                                    // decl. array
+        int[] arr = new int[10];                                // decl. array
         for (int i = 0; i < arr.length; i++) {                  // loop over array
             arr[i] = (int) (Math.random() * 100);               // create random entries
         }
