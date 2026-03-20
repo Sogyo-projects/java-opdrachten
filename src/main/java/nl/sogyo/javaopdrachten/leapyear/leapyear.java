@@ -6,8 +6,14 @@ public class leapyear{
 
         for (String i : args){
             year = Integer.parseInt(i);                                     // convert string to int
-            isLeapYear = u1.check(year);                                    // check if input is leapyear
-            u1.output(isLeapYear, year);                                          // print output
+            if (year<0){
+                System.out.println("Please provide a proper year, no negative year numbers are allowed.");
+            }
+            else{
+                isLeapYear = u1.check(year);                                    // check if input is leapyear
+                u1.output(isLeapYear, year);                                    // print output
+            }
+            
         }   
     }
 }
