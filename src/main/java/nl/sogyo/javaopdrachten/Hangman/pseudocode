@@ -3,16 +3,15 @@ main
     game.initialize
 
 class game
-    create player
-    create count = 10;      
-    
-    method initialize
+    declare player
+    declare count = 10;      
+    declare wordbank
+
+    method start
         import wordbank
         choose random word  
         print statement
-        start();
-        
-    method start();
+                
         while count < 11
             turn();
 
@@ -22,11 +21,14 @@ class game
         check_input(x)
         count -= 1
 
-    method check_input
-        compare x and random word
+    method check_input(x, word)
+            if x is in word:
+                update grid
+                if word complete
+                    game finished
+            else
+                nothing
     
     method print grid
 
-
-class player
     method input
