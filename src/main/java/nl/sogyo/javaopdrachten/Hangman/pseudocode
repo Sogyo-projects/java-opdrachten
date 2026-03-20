@@ -1,0 +1,27 @@
+main
+    create game
+    game.initialize
+
+class game
+    method initialize
+        create player
+        create count = 10;      
+        import wordbank
+        choose random word  
+        print statement
+        start();
+        
+    method start();
+
+
+    method turn
+        x = player.input
+        check_input(x)
+
+
+    method check_input
+        compare x and random word
+        
+
+class player
+    method input
