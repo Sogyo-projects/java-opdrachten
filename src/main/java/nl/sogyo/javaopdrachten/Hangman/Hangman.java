@@ -55,6 +55,7 @@ class Game{
         System.out.println((11-count) + " guesses left. Missed letters: " + missed_ch);
         guess = input();
         process_input(guess);
+        print_hangman(count);
         print_grid();
     }
 
@@ -112,11 +113,123 @@ class Game{
         scanner.close();
         if (win == true){
             System.out.println("You won!");
-            System.out.println("The word was: " + word);
         } else{
             System.out.println("You lost!");
             System.out.println("The word was: " + word);
         }
-        
     }
+
+    void print_hangman(int c){
+    String[] hangman = new String[11];
+    hangman[0] =  """
+                   
+                   
+                   
+                   
+                   
+                   
+                   """;
+
+    hangman[1] =  """
+                   
+                   
+                   
+                   
+                   
+                   
+                   _______
+                   """;
+
+    hangman[2] =  """
+                   
+                   |
+                   |
+                   |
+                   |
+                   |
+                   |______
+                   """;
+
+    hangman[3] =  """
+                   _______
+                   |     
+                   |     
+                   |     
+                   |     
+                   |     
+                   |______
+                   """;
+
+    hangman[4] =  """
+                   _______
+                   |     |
+                   |     
+                   |     
+                   |     
+                   |     
+                   |______
+                   """;
+
+    hangman[5] =  """
+                   _______
+                   |     |
+                   |     O
+                   |     
+                   |     
+                   |     
+                   |______
+                   """;
+
+    hangman[6] =  """
+                   _______
+                   |     |
+                   |     O
+                   |     |
+                   |     
+                   |     
+                   |______
+                   """;
+
+    hangman[7] =  """
+                   _______
+                   |     |
+                   |     O
+                   |    /|
+                   |     
+                   |     
+                   |______
+                   """;
+
+    hangman[8] =  """
+                   _______
+                   |     |
+                   |     O
+                   |    /|\\
+                   |     
+                   |     
+                   |______
+                   """;
+
+    hangman[9] =  """
+                   _______
+                   |     |
+                   |     O
+                   |    /|\\
+                   |    / 
+                   |     
+                   |______
+                   """;
+
+    hangman[10] = """
+                   _______                  _    _  _    _  _   _   _____ 
+                   |     |                 | |  | || |  | || \\ | | / ____|
+                   |     O                 | |__| || |  | ||  \\| || |  __ 
+                   |    /|\\                |  __  || |  | || . ` || | |_ |
+                   |    / \\                | |  | || |__| || |\\  || |__| |
+                   |                       |_|  |_| \\_____/|_| \\_| \\_____|
+                   |______     
+                   """;
+
+    System.out.println(hangman[c-1]);
+}
 }
