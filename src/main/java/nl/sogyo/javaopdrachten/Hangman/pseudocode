@@ -3,25 +3,30 @@ main
     game.initialize
 
 class game
+    create player
+    create count = 10;      
+    
     method initialize
-        create player
-        create count = 10;      
         import wordbank
         choose random word  
         print statement
         start();
         
     method start();
+        while count < 11
+            turn();
 
 
     method turn
         x = player.input
         check_input(x)
-
+        count -= 1
 
     method check_input
         compare x and random word
-        
+    
+    method print grid
+
 
 class player
     method input
