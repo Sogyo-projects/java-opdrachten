@@ -22,9 +22,8 @@ public class Lists{
         System.out.println("Q4.     Even numbers: " + even);
 
         // Q5
-        System.out.println("Q5.");
         ArrayList<Integer> l5_1 = list.filter(array_sorted, 2);
-        System.out.println("        Dividable by 2: " + l5_1);
+        System.out.println("Q5.     Dividable by 2: " + l5_1);
         ArrayList<Integer> l5_2 = list.filter(array_sorted, 3);
         System.out.println("        Dividable by 3: " + l5_2);
         ArrayList<Integer> l5_3 = list.filter(array_sorted, 5);
@@ -38,7 +37,7 @@ public class Lists{
         System.out.println("        Remaining numbers: " + l5_4);
         
         // Q6
-        System.out.println("        Bubblesorted array: " + Arrays.toString(array));
+        System.out.println("Q6.     Bubblesorted array: " + Arrays.toString(array));
     }
 }
 
@@ -75,7 +74,7 @@ class ListObj{
         return temp;
     }
 
-    ArrayList<Integer> subtract(ArrayList<Integer> arr, ArrayList<Integer> list){           // input: to be modified array, to be subtracted list
+    ArrayList<Integer> subtract(ArrayList<Integer> arr, ArrayList<Integer> list){           // input: to be modified arraylist, to be subtracted arraylist
         ArrayList<Integer> temp = new ArrayList<Integer>();
         for (int i = 0; i < arr.size(); i++){
             temp.add(arr.get(i));
