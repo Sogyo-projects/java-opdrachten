@@ -1,24 +1,62 @@
-package nl.sogyo.javaopdrachten.quote;
 import java.time.LocalDate;
+import java.util.stream.Collectors;
+import java.util.Arrays;
 
 public class Quote {
-    String[][] quotes = {
+    public static void main(String[] args) {
+        Day day = new Day();
+        Quotes quotes = new Quotes();
+
+        quotes.pick(day.frac());
+        quotes.format();
+        quotes.show();
+    }
+}
+
+class Day{
+    private LocalDate localdate = LocalDate.now();
+    private int doty = (localdate.getDayOfYear());
+
+    public int frac(){
+        return (doty%6);
+    }
+}
+
+class Quotes{
+    static private String[][] quotes = {
         {"galileo", "eppur si muove"},
         {"archimedes", "eureka!"},
         {"erasmus", "in regione caecorum rex est luscus"},
         {"socrates", "I know nothing except the fact of my ignorance"},
         {"rené descartes", "cogito, ergo sum"},
         {"sir isaac newton", "if I have seen further it is by standing on the shoulders of giants"}
-    }
-    LocalDate date = LocalDate();
-    quote quoteObj = new quote();
-    //int day = date.stream().getDayOfYear().mapToInt(Int::parseInt);
+    };
+    private String[] quote;
 
-    public static void main(String... args) {
-        
+    public void pick(int num){
+        quote = quotes[num];
+        return;
     }
 
-    void quote(){
+    void format(){
+        String author = quote[0];
+        String saying = quote[1];
+        char lastChar = saying.charAt(saying.length() - 1);
+
+        author = Arrays.stream(author.split(" ")).map(word -> word.isEmpty() ? word : Character.toUpperCase(word.charAt(0)) + word.substring(1)).collect(Collectors.joining(" "));
         
+        if (lastChar != '.' && lastChar != '?' && lastChar != '!'){
+            saying += ".";
+        }
+        saying = Character.toUpperCase(saying.charAt(0)) + saying.substring(1);
+
+        quote[0] = author;
+        quote[1] = saying;
+        return;
+    }
+
+    void show(){
+        System.out.println("\"" + quote[1] + "\" -- " + quote[0]);
     }
 }
+
