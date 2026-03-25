@@ -6,47 +6,68 @@ import java.util.List;
 
 public class Roborally {
     public static void main(String[] args){
-            
-            //Stukje testing
-            Robot myFirstRobot = new Robot(0, 1, "East");
-            myFirstRobot.printState();
-            myFirstRobot.forward(3);
-            myFirstRobot.forward();
-            myFirstRobot.backward(1);
-            myFirstRobot.turnLeft();
-            myFirstRobot.forward(2);
-            myFirstRobot.turnRight();
-            myFirstRobot.turnRight();
-            myFirstRobot.turnRight();
-            myFirstRobot.backward(2);
+        test();
+    }
 
-            myFirstRobot.print_list();
-            myFirstRobot.execute();
-            myFirstRobot.printState();
-            Robot mySecondRobot = new Robot(1, 0, "West");
-            // Einde testing
+    static void test(){             // Stukje testing
+        Robot myFirstRobot = new Robot(1,0, 1, "East");
+        myFirstRobot.printState();
+        myFirstRobot.forward(3);
+        myFirstRobot.forward();
+        myFirstRobot.backward(1);
+        myFirstRobot.turnLeft();
+        myFirstRobot.forward(2);
+        myFirstRobot.turnRight();
+        myFirstRobot.turnRight();
+        myFirstRobot.turnRight();
+        myFirstRobot.backward(2);
+        myFirstRobot.turnLeft();
+        myFirstRobot.turnRight();
+        myFirstRobot.execute();
+        myFirstRobot.printState();
+        
+        Robot mySecondRobot = new Robot(2, 1, 0, "West");
+        mySecondRobot.printState();
+        mySecondRobot.turnLeft();
+        mySecondRobot.turnLeft();
+        mySecondRobot.turnLeft();
+        mySecondRobot.backward(2);
+        mySecondRobot.backward(2);
+        mySecondRobot.turnRight();
+        mySecondRobot.forward(3);
+        mySecondRobot.forward(3);
+        mySecondRobot.forward(3);
+        mySecondRobot.forward(3);
+        mySecondRobot.execute();
+        mySecondRobot.printState();
     }
 }
 
 class Robot{
-    private static ArrayList<String> directions = new ArrayList<String>(Arrays.asList("NORTH", "EAST", "SOUTH", "WEST"));
-    private int[][] movement = {
-        {1,1},
-        {0,1},
-        {1,-1},
-        {0,-1}
+    private static ArrayList<String> directions = new ArrayList<String>(Arrays.asList("NORTH", "EAST", "SOUTH", "WEST"));       // Correspond to 0,1,2,3 resp.
+    private int[][][] moves = {             // possible moves.
+        {{3},{0},{1},{2}},                  // new states after t.l.
+        {{1},{2},{3},{0}},                  // new states after t.r.
+        {{1,1},{0,1},{1,-1},{0,-1}},        // pairs of to be updated coordinate and delta
+        {{1,-1},{0,-1},{1,1},{0,1}}         // pairs of to be updated coordinate and delta
     };
     private ArrayList<List<Integer>> move_list = new ArrayList<>(); // Will use 0 for turn left, 1 for turn right, 2 for forward and 3 for backward
     private int[] position;
     private String facing;
+    private int id;
 
-    Robot(int x, int y, String fcng){
+    Robot(int id, int x, int y, String fcng){
         this.position = new int[] {x,y};
         this.facing = fcng.toUpperCase();
+        this.id = id;
     }
 
     void printState(){
-        System.out.println("Position: " + Arrays.toString(position) + " | Facing: " + facing);
+        System.out.println("Robot: " + id + " | Position: " + Arrays.toString(position) + " | Facing: " + facing);
+    }
+
+    void printList(){
+        System.out.println(move_list);
     }
 
     void turnLeft(){
@@ -100,39 +121,21 @@ class Robot{
         move.add(speed);
         move_list.add(move);
     }
-
-    void print_list(){
-        System.out.println(move_list);
-    }
     
     void execute(){
         for (List<Integer> a:move_list){
-            if (a.get(0) == 0){                                             // case 0: turn left
-                int temp = directions.indexOf(facing);
-                if (temp == 0){
-                    facing = directions.get(3);
-                }
-                else{
-                    facing = directions.get(temp-1);    
-                }
+            int new_state;
+            int i_fcng = directions.indexOf(facing);                            // convert current facing to 0/1/2/3
+
+            if (a.size()==1){                                                   // this is a turn right or left
+                new_state = moves[a.get(0)][i_fcng][0];
+                facing = directions.get(new_state);
             }
-            if (a.get(0) == 1){                                             // case 1: turn right
-                int temp = directions.indexOf(facing);
-                if (temp == 3){
-                    facing = directions.get(0);
-                }
-                else{
-                    facing = directions.get(temp+1);    
-                }
-            }
-            if (a.get(0) == 2){                                             // case 2: forward
-                int temp = directions.indexOf(facing);                      // direction determines movement operation
-                position[movement[temp][0]] += a.get(1)*movement[temp][1];
-            }
-            if (a.get(0) == 3){                                             // case 3: backward
-                int temp = directions.indexOf(facing);                      // direction determines movement operation
-                position[movement[temp][0]] -= a.get(1)*movement[temp][1];
+            else{                                                               // this is a forward or backward
+                int pos_updt = moves[a.get(0)][i_fcng][0];
+                position[pos_updt] += a.get(1)*moves[a.get(0)][i_fcng][1];
             }
         }
     }
 }
+
