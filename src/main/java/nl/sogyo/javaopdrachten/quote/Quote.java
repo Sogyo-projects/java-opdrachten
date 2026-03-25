@@ -1,6 +1,8 @@
 import java.time.LocalDate;
 import java.util.stream.Collectors;
 import java.util.Arrays;
+import java.time.Month;
+import java.time.DayOfWeek;
 
 public class Quote {
     public static void main(String[] args) {
@@ -9,7 +11,7 @@ public class Quote {
 
         quotes.pick(day.frac());
         quotes.format();
-        quotes.show();
+        quotes.show(day.dayOfWeek(), day.dayOfMonth(), day.month());
     }
 }
 
@@ -17,6 +19,11 @@ class Day{
     private LocalDate localdate = LocalDate.now();
     private int doty = (localdate.getDayOfYear());
 
+    public DayOfWeek dayOfWeek(){return localdate.getDayOfWeek();}
+    public int dayOfMonth(){return localdate.getDayOfMonth();}
+    
+    public Month month(){return localdate.getMonth();}
+    
     public int frac(){
         return (doty%6);
     }
@@ -55,7 +62,15 @@ class Quotes{
         return;
     }
 
-    void show(){
+    void show(DayOfWeek dow, int dom, Month month){
+        String i;
+        if (dom == 1){
+            i = "st";
+        } else if (dom == 2){i="nd";}
+        else if (dom == 3){i="rd";}
+        else {i="th";}
+
+        System.out.println("Quote for " + dow + " the " + dom + i + " of " + month + ":");
         System.out.println("\"" + quote[1] + "\" -- " + quote[0]);
     }
 }
