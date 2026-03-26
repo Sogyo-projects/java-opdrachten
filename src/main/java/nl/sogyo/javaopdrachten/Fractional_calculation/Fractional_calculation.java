@@ -7,11 +7,9 @@ public class Fractional_calculation {
             throw new IllegalArgumentException("Illegal number of arguments. Provide a multiple of two (a numerator and a denominator)");
         }
 
-        //int i = args/2;
         for (int i = 0; i < args.length/2; i++){
             test(new String[]{args[i], args[i+1]});
         }
-        
     }
 
     static void test(String[] args){
@@ -100,7 +98,6 @@ class Fraction{
     }
     Fraction divide(Fraction fraction){return new Fraction(numerator*fraction.getDenom(),denominator*fraction.getNum());}
     //
-
 
     // Getters
     int getNum(){return numerator;}
