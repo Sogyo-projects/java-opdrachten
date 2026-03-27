@@ -13,7 +13,7 @@ public class Application {
     public static void main(String[] args) {
         ArrayList<String[]> data = new ArrayList<>();
 
-        FileObject file = new FileObject("../resources/intermediate/decision-tree-data.txt");
+        FileObject file = new FileObject("..\\resources\\intermediate\\decision-tree-data.txt");
         data = file.read();
 //        for (String[] x : data) {
 //            for (String a : x){
@@ -25,14 +25,25 @@ public class Application {
         TreeClass treeObject = new TreeClass(data);
 
         String root = treeObject.findRoot();
+        System.out.println(root);
+
         Node tree = treeObject.buildTree(new Node(root, treeObject.findData(root)));
+        System.out.println(tree.children);
+        System.out.println(tree.name);
+        System.out.println(treeObject.findChildren(tree.name));
+        System.out.println();
+        System.out.println(treeObject.treeData.stream().filter(a -> a.length == 3).filter(a -> a[0].equals(root)).toList());
+        System.out.println();
         NodeOperations.printChildren(tree);
+        NodeOperations.printEntireTree(tree, "");
+
+        NodeOperations.printEntireTree(tree.children.get(0), "");
     }
 }
 
 class TreeClass {
-    private TreeMap<String, Node> treeList = new TreeMap<>();
-    private ArrayList<String[]> treeData;
+    private final TreeMap<String, Node> treeList = new TreeMap<>();
+    public final ArrayList<String[]> treeData;
     private Node tree; // Root node
     private ArrayList<String> nodeList;
 
@@ -57,19 +68,19 @@ class TreeClass {
     }
 
     String[] findChildren(String nodeName) {
-        List<String[]> childAssignment = treeData.stream().filter(a -> a.length == 3).filter(a -> a[0].equals(nodeName)).toList();
+        // Filter rows that have 3 elements (Parent, Child, Choice)
+        List<String[]> children = treeData.stream()
+                .filter(a -> a.length == 3 && a[0].equals(nodeName))
+                .toList();
 
-        if (childAssignment.size() != 0 && childAssignment.get(0)[2].toUpperCase().equals("YES")) {
-            String[] temp = childAssignment.get(0);
-            childAssignment.set(0, childAssignment.get(1));
-            childAssignment.set(1, temp);
-            return new String[]{childAssignment.get(0)[1], childAssignment.get(1)[1]};
-        }
-        return null;
+        if (children.isEmpty()) return null;
+
+        // Return the IDs of the two children found
+        return new String[]{children.get(0)[1], children.get(1)[1]};
     }
 
     String findData(String nodeName) {
-        List<String[]> dataAssignment = treeData.stream().filter(a -> a.length == 2).filter(a -> a[0].equals(nodeName)).toList();
+        List<String[]> dataAssignment = treeData.stream().filter(a -> a.length == 2).filter(a -> a[0].trim().equals(nodeName.trim())).toList();
         return dataAssignment.get(0)[1];
     }
 
@@ -98,7 +109,12 @@ class FileObject {
 
         try (Scanner x = new Scanner(file)) {
             while (x.hasNextLine()) {
-                String[] data_temp = x.nextLine().split(",");
+                String line = x.nextLine();
+                String[] data_temp = line.split(",");
+
+                for (int i = 0; i < data_temp.length; i++) {
+                    data_temp[i] = data_temp[i].trim();
+                }
 
                 data.add(data_temp);
             }
@@ -127,10 +143,21 @@ class NodeOperations {
     }
 
     public static void printChildren(Node parent) {
-        System.out.print(parent.data + " -> ");
+        System.out.print(parent.name + " -> ");
         for (Node child : parent.children)
-            System.out.print(child.data + " ");
+            System.out.print(child.name + " ");
         System.out.println();
+    }
+
+    public static void printEntireTree(Node node, String indent) {
+        // 1. Print the current node's name and data
+        System.out.println(indent + "└── " + node.name + ": " + node.data);
+
+        // 2. Loop through every child and call this same method again
+        for (Node child : node.children) {
+            // We add spaces to the indent so the children look nested
+            printEntireTree(child, indent + "    ");
+        }
     }
 }
 
