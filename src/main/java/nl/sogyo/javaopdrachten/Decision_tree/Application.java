@@ -15,29 +15,13 @@ public class Application {
 
         FileObject file = new FileObject("..\\resources\\intermediate\\decision-tree-data.txt");
         data = file.read();
-//        for (String[] x : data) {
-//            for (String a : x){
-//                System.out.print(a);
-//            }
-//            System.out.println("");
-//
-//        }
+
         TreeClass treeObject = new TreeClass(data);
 
         String root = treeObject.findRoot();
-        System.out.println(root);
-
         Node tree = treeObject.buildTree(new Node(root, treeObject.findData(root)));
-        System.out.println(tree.children);
-        System.out.println(tree.name);
-        System.out.println(treeObject.findChildren(tree.name));
-        System.out.println();
-        System.out.println(treeObject.treeData.stream().filter(a -> a.length == 3).filter(a -> a[0].equals(root)).toList());
-        System.out.println();
-        NodeOperations.printChildren(tree);
-        NodeOperations.printEntireTree(tree, "");
 
-        NodeOperations.printEntireTree(tree.children.get(0), "");
+        NodeOperations.printEntireTree(tree, "");
     }
 }
 
