@@ -9,15 +9,15 @@ import java.util.stream.Collectors;
 public class Application2 {
 
     public static void main(String[] args) {
+        System.out.println();
+        System.out.println("Welkom bij de decision tree. Hiermee kun je bepalen welke boom je voor je hebt a.d.h. van een aantal vragen.");
 
-        TreeFile file = new TreeFile("/intermediate/decision-tree-data.txt");
-        file.read();
-        file.extract();
-        System.out.println(file.data);
+        TreeFile treeFile = new TreeFile("/intermediate/decision-tree-data.txt");
+        treeFile.read();
+        treeFile.extract();
+        TreeBuilder treebuilder = new TreeBuilder(treeFile.treeData);
 
-        TreeBuilder treebuilder = new TreeBuilder(file.treeData);
         TreeNode tree = treebuilder.build();
-
         treebuilder.traverse(tree);
     }
 }
@@ -51,10 +51,8 @@ class TreeFile {
             String group3 = matcher.group(3);
 
             if (group3 != null && !group3.isEmpty()) {
-                // Line has 3 parts
                 treeData.add(new String[]{group1, group2, group3});
             } else {
-                // Line has 2 parts
                 treeData.add(new String[]{group1, group2});
             }
         }
@@ -63,7 +61,7 @@ class TreeFile {
 
 class TreeNode {
     public String data;
-    public Map<String,TreeNode> children = new TreeMap<>();
+    public Map<String, TreeNode> children = new TreeMap<>();
 
     TreeNode(String data) {
         this.data = data;
@@ -71,68 +69,65 @@ class TreeNode {
 }
 
 class TreeBuilder {
-    Map<String, TreeNode> nodeRegistry = new HashMap<>();
-    public TreeNode tree;
+    private final Scanner scanner = new Scanner(System.in);
+    private final Map<String, TreeNode> nodeRegistry = new HashMap<>();
     private final List<String[]> treeData;
 
     TreeBuilder(ArrayList<String[]> treeData) {
         this.treeData = treeData;
     }
 
-    public TreeNode build(){
+    private TreeNode getOrCreateNode(String id) {
+        return nodeRegistry.computeIfAbsent(id, k -> new TreeNode("placeholderData"));
+    }
+
+    public TreeNode build() {
         for (String[] entry : treeData) {
+            TreeNode node = getOrCreateNode(entry[0]);
+
             if (entry.length == 2) {                                              // in this case its a data declaration
-                if (nodeRegistry.containsKey(entry[0])) {
-                    nodeRegistry.get(entry[0]).data = entry[1];
-                } else {
-                    TreeNode tempNode = new TreeNode(entry[1]);
-                    nodeRegistry.put(entry[0], tempNode);
-                }
-            }
-            if (entry.length == 3) {                                               // child declaration
-                if (nodeRegistry.containsKey(entry[0])) {
-                    if (nodeRegistry.containsKey(entry[1])) {
-                        nodeRegistry.get(entry[0]).children.put(entry[2], nodeRegistry.get(entry[1]));
-                    } else {
-                        TreeNode tempChildNode = new TreeNode("placeholderData");
-                        nodeRegistry.put(entry[1], tempChildNode);
-                        nodeRegistry.get(entry[0]).children.put(entry[2], nodeRegistry.get(entry[1]));
-                    }
-
-                } else {
-                    TreeNode tempNode = new TreeNode("placeholderData");
-                    nodeRegistry.put(entry[0], tempNode);
-
-                    if (nodeRegistry.containsKey(entry[1])) {
-                        tempNode.children.put(entry[2], nodeRegistry.get(entry[1]));
-                    } else {
-                        TreeNode tempChildNode = new TreeNode("placeholderData");
-                        nodeRegistry.put(entry[1], tempChildNode);
-                        tempNode.children.put(entry[2], nodeRegistry.get(entry[1]));
-                    }
-                }
+                node.data = entry[1];
+            } else if (entry.length == 3) {
+                TreeNode tempChildNode = getOrCreateNode(entry[1]);
+                node.children.put(entry[2], tempChildNode);
             }
         }
         return nodeRegistry.get(findRoot());
     }
 
-//    void traverse(TreeNode tree){
-//
-//    }
+    String askForInput() {
+        System.out.print(" (Ja/Nee): ");
+        String response = scanner.nextLine().trim();
+        if (response.equalsIgnoreCase("Ja")) return "Ja";
+        if (response.equalsIgnoreCase("Nee")) return "Nee";
+        System.out.println("Antwoord a.u.b. met \"Ja\" or \"Nee\"");
+        return askForInput();
+    }
 
-    String findRoot(){
-        List<String> parentList = new ArrayList<>();
-        List<String> childList = new ArrayList<>();
+    void traverse(TreeNode root) {
+        TreeNode currentNode = root;
 
-        List<String[]> childDesignationList = new ArrayList<>();
-        String root;
-
-        childDesignationList = treeData.stream().filter(dataRow -> dataRow.length == 3).toList();
-        for (String[] row : childDesignationList) {
-            parentList.add(row[0].trim());
-            childList.add(row[1].trim());
+        while (!currentNode.children.isEmpty()) {
+            System.out.print(currentNode.data);
+            String response = askForInput();
+            currentNode = currentNode.children.get(response);
         }
-        root = parentList.stream().filter(child -> !childList.contains(child)).toList().get(0);
-        return root;
+
+        System.out.print("De boom is een " + currentNode.data);
+    }
+
+    String findRoot() {
+        Set<String> parents = new HashSet<>();
+        Set<String> children = new HashSet<>();
+
+        for (String[] row : treeData) {
+            if (row.length == 3) {
+                parents.add(row[0]);
+                children.add(row[1]);
+            }
+        }
+
+        parents.removeAll(children);
+        return parents.iterator().next();
     }
 }

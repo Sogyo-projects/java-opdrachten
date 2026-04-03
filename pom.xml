@@ -16,8 +16,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.3</version>
                 <configuration>
-                    <target>16</target>
-                    <source>16</source>
+                    <target>25</target>
+                    <source>25</source>
                 </configuration>
             </plugin>
             <plugin>
