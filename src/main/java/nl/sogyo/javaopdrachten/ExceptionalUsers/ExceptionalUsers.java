@@ -14,8 +14,8 @@ public class ExceptionalUsers{
         username = input();
         System.out.print("Enter password: ");
 
-        System.out.println(passwordValidationWithoutException(username));
-        // To do
+        System.out.println(validationWithoutException(username));
+        //validationWithException(username);
     }
 
     static String input(){
@@ -36,12 +36,12 @@ public class ExceptionalUsers{
         }
     }
 
-    static String passwordValidationWithoutException(String username){
+    static String validationWithoutException(String username){
         String password = input();
         if(checkPasswordCondition(password)) {return "Registered user " + username;}
             else {
                 System.out.print("Password does not need requirements. Enter a new password: ");
-                return passwordValidationWithoutException(username);
+                return validationWithoutException(username);
             }
     }
 
